@@ -9,6 +9,7 @@ function App() {
   const [token, setToken] = useState(localStorage.getItem("token") || "");
   const [admin, setAdmin] = useState(localStorage.getItem("admin") || "Admin");
   const [activePage, setActivePage] = useState("dashboard");
+  const [attendance, setAttendance] = useState([]);
 
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");

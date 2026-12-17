@@ -29,7 +29,8 @@ const studentSchema = new mongoose.Schema(
         semester: {
             type: Number,
             required: true,
-            min: 1
+            min: 0,
+            max: 100
         }
     },
     { timestamps: true }

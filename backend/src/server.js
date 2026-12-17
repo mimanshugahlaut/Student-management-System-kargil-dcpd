@@ -23,6 +23,13 @@ app.get("/", (req, res) => {
     });
 });
 
+app.get("/api/health", (req, res) => {
+    res.status(200).json({
+        status: "ok",
+        database: mongoose.connection.readyState === 1 ? "connected" : "disconnected"
+    });
+});
+
 // Admin Authentication APIs
 app.use("/api/auth", authRoutes);
 
@@ -47,7 +54,9 @@ async function startServer() {
             throw new Error("JWT_SECRET is missing in .env file");
         }
 
-        await mongoose.connect(MONGO_URI);
+        await mongoose.connect(MONGO_URI, {
+            serverSelectionTimeoutMS: 10000
+        });
 
         console.log("MongoDB Connected Successfully!");
 

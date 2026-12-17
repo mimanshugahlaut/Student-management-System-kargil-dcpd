@@ -22,7 +22,7 @@ A GitHub- and GitHub Codespaces-ready full-stack application.
 2. In the Codespaces terminal, run:
 
    ```bash
-   cp Backend/.env.example Backend/.env
+   cp backend/.env.example backend/.env
    docker compose up --build
    ```
 
@@ -39,15 +39,23 @@ The frontend uses `/api` and Vite proxies API requests to the backend container.
 
 You need Node.js 20+ and a MongoDB connection string.
 
+From the project root, after completing the backend setup below, you can start both services with:
+
+```bash
+npm run dev
+```
+
+The frontend will be available at `http://localhost:5173`.
+
 ### Backend
 
 ```bash
-cd Backend
+cd backend
 cp .env.example .env
 npm install
 ```
 
-Edit `Backend/.env` and set `MONGODB_URI` to your local MongoDB or MongoDB Atlas URI. Then:
+Edit `backend/.env` and set `MONGO_URI` to your local MongoDB or MongoDB Atlas URI. Also set `JWT_SECRET`. Then:
 
 ```bash
 npm run dev
@@ -58,7 +66,7 @@ Backend listens on `http://localhost:5000`.
 ### Frontend (new terminal)
 
 ```bash
-cd Frontend
+cd frontend
 npm install
 npm run dev -- --host 0.0.0.0
 ```
